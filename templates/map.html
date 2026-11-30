@@ -1,0 +1,284 @@
+{% load static %}<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebGIS Trạm biến áp Hà Nội</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="{% static 'css/map.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">⚡</span>
+      <div>
+        <h1>WebGIS Trạm biến áp</h1>
+        <p>Mạng lưới trạm biến áp khu vực Hà Nội</p>
+      </div>
+    </div>
+
+    <div class="search" role="search">
+      <input type="search" id="o-tim-kiem" placeholder="Tìm trạm (mã, tên) hoặc phường/xã…" autocomplete="off" aria-label="Tìm kiếm">
+      <ul class="search-results" id="ket-qua-tim" role="listbox" hidden></ul>
+    </div>
+
+    <nav class="topbar-actions">
+      <a href="/api/" target="_blank" rel="noopener">API</a>
+      {% if user.is_authenticated %}
+        {% if user.is_staff %}<a href="{% url 'admin:index' %}">Quản trị</a>{% endif %}
+        <span class="user">👤 {{ user.get_full_name|default:user.username }}</span>
+        <form method="post" action="{% url 'admin:logout' %}" class="inline-form">
+          {% csrf_token %}<input type="hidden" name="next" value="/">
+          <button type="submit" class="link-btn">Đăng xuất</button>
+        </form>
+      {% else %}
+        <a href="{% url 'admin:login' %}?next=/">Đăng nhập</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="panel" aria-label="Bảng điều khiển">
+      <div class="tabs" role="tablist">
+        <button role="tab" class="tab" data-tab="ban-do" aria-selected="true">Bản đồ</button>
+        <button role="tab" class="tab" data-tab="phan-tich" aria-selected="false">Phân tích</button>
+        <button role="tab" class="tab" data-tab="thong-ke" aria-selected="false">Thống kê</button>
+      </div>
+
+      <!-- ================= TAB BẢN ĐỒ ================= -->
+      <div class="tab-panel" id="tab-ban-do">
+        <section>
+          <div class="stat">
+            <span class="stat-value" id="tong-so">–</span>
+            <span class="stat-label">trạm đang hiển thị</span>
+          </div>
+          <p class="muted small" id="cap-nhat">Đang tải dữ liệu…</p>
+          <div class="row">
+            <button type="button" class="btn" id="btn-tai-lai">Tải lại</button>
+            <label class="switch"><input type="checkbox" id="tu-dong-cap-nhat"> Tự động cập nhật (10 giây)</label>
+          </div>
+          {% if quyen_them %}
+          <button type="button" class="btn btn-primary btn-block" id="btn-them-tram">＋ Thêm trạm trên bản đồ</button>
+          {% endif %}
+        </section>
+
+        <section>
+          <h2>Trạng thái vận hành</h2>
+          <ul class="legend" id="legend">
+            {% for gia_tri, nhan in trang_thai_choices %}
+            <li>
+              <button type="button" class="legend-item" data-status="{{ gia_tri }}" aria-pressed="true">
+                <span class="dot dot-{{ gia_tri|lower }}"></span>
+                <span class="legend-label">{{ nhan }}</span>
+                <span class="legend-count" data-count="{{ gia_tri }}">0</span>
+              </button>
+            </li>
+            {% endfor %}
+          </ul>
+          <p class="muted small">Bấm để bật/tắt nhóm. Chấm lớn: trạm truyền tải.</p>
+        </section>
+
+        <section>
+          <h2>Lọc dữ liệu</h2>
+          <fieldset class="checks" id="loc-loai">
+            <legend>Loại trạm</legend>
+            {% for gia_tri, nhan in loai_tram_choices %}
+            <label><input type="checkbox" value="{{ gia_tri }}" checked> {{ nhan }}</label>
+            {% endfor %}
+          </fieldset>
+          <label class="field">Công suất
+            <select id="loc-cong-suat">
+              <option value="">Tất cả</option>
+              <option value="0-1000">Dưới 1 MVA</option>
+              <option value="1000-50000">1 – 50 MVA</option>
+              <option value="50000-">Trên 50 MVA</option>
+            </select>
+          </label>
+          <label class="switch"><input type="checkbox" id="loc-qua-han"> Chỉ trạm quá hạn bảo trì (&gt; {{ chu_ky_bao_tri }} ngày)</label>
+        </section>
+
+        <section>
+          <h2>Lớp hiển thị</h2>
+          <div class="checks">
+            <label class="switch"><input type="checkbox" id="lop-cum"> Gom cụm điểm (cluster)</label>
+            <label class="switch"><input type="checkbox" id="lop-nhiet"> Bản đồ nhiệt mật độ công suất</label>
+            <label class="switch"><input type="checkbox" id="lop-qua-han" checked> Cảnh báo quá hạn bảo trì <span class="ring-sample"></span></label>
+            <label class="switch"><input type="checkbox" id="lop-duong-day" checked> Đường dây điện</label>
+            <label class="switch"><input type="checkbox" id="lop-ranh-gioi"> Ranh giới phường/xã</label>
+          </div>
+          <ul class="line-legend" id="chu-giai-duong-day">
+            <li><span class="line l500"></span>500 kV</li>
+            <li><span class="line l220"></span>220 kV</li>
+            <li><span class="line l110"></span>110 kV trở xuống</li>
+            <li><span class="line lkhac"></span>Chưa rõ điện áp</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Bản đồ nền</h2>
+          <div class="basemaps" id="basemaps" role="radiogroup">
+            <label><input type="radio" name="basemap" value="vector" checked> Bản đồ đường phố</label>
+            <label><input type="radio" name="basemap" value="osm"> OpenStreetMap</label>
+            <label><input type="radio" name="basemap" value="satellite"> Ảnh vệ tinh</label>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= TAB PHÂN TÍCH ================= -->
+      <div class="tab-panel" id="tab-phan-tich" hidden>
+        <section>
+          <h2>Công cụ truy vấn không gian</h2>
+          <div class="tools" role="group">
+            <button type="button" class="tool" data-tool="gan-nhat">📍 Trạm gần nhất</button>
+            <button type="button" class="tool" data-tool="ban-kinh">◎ Trong bán kính</button>
+            <button type="button" class="tool" data-tool="khoanh-vung">⬠ Khoanh vùng</button>
+          </div>
+
+          <div class="tool-opts" data-opts="gan-nhat" hidden>
+            <label class="field">Số trạm cần tìm
+              <select id="pt-k"><option>3</option><option selected>5</option><option>10</option></select>
+            </label>
+            <label class="switch"><input type="checkbox" id="pt-chi-binh-thuong"> Chỉ trạm đang Bình thường (để chuyển tải)</label>
+            <p class="hint">Bấm một điểm bất kỳ trên bản đồ.</p>
+          </div>
+          <div class="tool-opts" data-opts="ban-kinh" hidden>
+            <label class="field">Bán kính: <strong id="pt-r-nhan">2 km</strong>
+              <input type="range" id="pt-r" min="500" max="10000" step="500" value="2000">
+            </label>
+            <p class="hint">Bấm tâm vùng đệm trên bản đồ.</p>
+          </div>
+          <div class="tool-opts" data-opts="khoanh-vung" hidden>
+            <p class="hint">Bấm để thêm đỉnh, bấm đúp hoặc nút “Hoàn tất” để đóng vùng. Esc để hủy.</p>
+            <div class="row">
+              <button type="button" class="btn btn-primary" id="pt-hoan-tat" disabled>Hoàn tất</button>
+              <button type="button" class="btn" id="pt-huy-ve">Hủy</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-block" id="pt-xoa">Xóa kết quả phân tích</button>
+        </section>
+
+        <section id="ket-qua-phan-tich" hidden>
+          <h2>Kết quả</h2>
+          <div id="kq-tom-tat"></div>
+          <ol class="result-list" id="kq-danh-sach"></ol>
+        </section>
+
+        <section>
+          <h2>Bản đồ chuyên đề theo phường/xã</h2>
+          <label class="field">Chỉ tiêu
+            <select id="chuyen-de">
+              <option value="">— Tắt —</option>
+              <option value="so_tram">Số trạm</option>
+              <option value="mat_do_tram_100km2">Mật độ trạm (trạm / 100 km²)</option>
+              <option value="tong_cong_suat">Tổng công suất (kVA)</option>
+              <option value="so_qua_tai">Số trạm quá tải</option>
+            </select>
+          </label>
+          <p class="muted small">Phép nối không gian ST_Contains giữa 126 phường/xã và các trạm.</p>
+        </section>
+
+        <section>
+          <h2>Vùng phục vụ (Voronoi)</h2>
+          <label class="field">Hiển thị
+            <select id="voronoi">
+              <option value="">— Tắt —</option>
+              <option value="trang_thai">Tô theo trạng thái trạm</option>
+              <option value="dien_tich_km2">Tô theo diện tích vùng phục vụ</option>
+            </select>
+          </label>
+          <p class="muted small">Mỗi vùng gồm các vị trí gần trạm đó nhất (đa giác Thiessen), cắt theo ranh giới Hà Nội.</p>
+        </section>
+      </div>
+
+      <!-- ================= TAB THỐNG KÊ ================= -->
+      <div class="tab-panel" id="tab-thong-ke" hidden>
+        <section>
+          <div class="kpis" id="kpis"></div>
+        </section>
+        <section>
+          <h2>Trạm theo trạng thái</h2>
+          <div class="chart-box"><canvas id="bd-trang-thai" aria-label="Biểu đồ trạm theo trạng thái"></canvas></div>
+        </section>
+        <section>
+          <h2>Trạm theo loại</h2>
+          <div class="chart-box short"><canvas id="bd-loai" aria-label="Biểu đồ trạm theo loại"></canvas></div>
+        </section>
+        <section>
+          <h2>10 phường/xã nhiều trạm nhất</h2>
+          <div class="chart-box tall"><canvas id="bd-don-vi" aria-label="Biểu đồ phường/xã nhiều trạm nhất"></canvas></div>
+        </section>
+        <section>
+          <h2>Trạm quá hạn bảo trì</h2>
+          <div class="table-wrap"><table class="data-table" id="bang-qua-han">
+            <thead><tr><th>Trạm</th><th class="num">Số ngày</th></tr></thead><tbody></tbody>
+          </table></div>
+        </section>
+        <section>
+          <h2>Xuất dữ liệu (theo bộ lọc hiện tại)</h2>
+          <div class="row wrap" id="xuat">
+            <button type="button" class="btn" data-dinh-dang="geojson">GeoJSON</button>
+            <button type="button" class="btn" data-dinh-dang="csv">CSV (Excel)</button>
+            <button type="button" class="btn" data-dinh-dang="kml">KML (Google Earth)</button>
+            <button type="button" class="btn" data-dinh-dang="shp">Shapefile</button>
+          </div>
+        </section>
+      </div>
+
+      <footer class="panel-footer muted small">
+        Vị trí trạm, đường dây, ranh giới: © OpenStreetMap contributors (ODbL).
+        Thông số vận hành: dữ liệu mô phỏng phục vụ học tập.
+      </footer>
+    </aside>
+
+    <div class="map-wrap">
+      <div id="map" role="region" aria-label="Bản đồ trạm biến áp"></div>
+      <div class="map-banner" id="banner-che-do" hidden></div>
+      <div class="map-legend" id="chu-giai-chuyen-de" hidden></div>
+      <div class="toasts" id="toasts" aria-live="polite"></div>
+    </div>
+  </main>
+
+  {% if quyen_them %}
+  <dialog id="hop-them-tram" class="modal">
+    <form method="dialog" id="form-them-tram">
+      <h3>Thêm trạm biến áp</h3>
+      <p class="muted small" id="them-toa-do"></p>
+      <div class="grid2">
+        <label class="field">Mã trạm<input name="ma_tram" required maxlength="50"></label>
+        <label class="field">Tên trạm<input name="ten_tram" required maxlength="150"></label>
+        <label class="field">Loại trạm
+          <select name="loai_tram">{% for v, n in loai_tram_choices %}<option value="{{ v }}">{{ n }}</option>{% endfor %}</select>
+        </label>
+        <label class="field">Điện áp (kV)<input name="dien_ap_kv" type="number" min="0"></label>
+        <label class="field">Công suất (kVA)<input name="cong_suat" type="number" min="0" required></label>
+        <label class="field">Trạng thái
+          <select name="trang_thai">{% for v, n in trang_thai_choices %}<option value="{{ v }}">{{ n }}</option>{% endfor %}</select>
+        </label>
+        <label class="field">Ngày bảo trì gần nhất<input name="ngay_bao_tri" type="date" required></label>
+      </div>
+      <p class="form-error" id="loi-them-tram" hidden></p>
+      <div class="row end">
+        <button type="button" class="btn" value="cancel" id="btn-huy-them">Hủy</button>
+        <button type="submit" class="btn btn-primary" value="ok">Lưu trạm</button>
+      </div>
+    </form>
+  </dialog>
+  {% endif %}
+
+  <script>
+    window.WEBGIS_CONFIG = {
+      center: {{ map_center|safe }},
+      zoom: {{ map_zoom }},
+      api: "/api/",
+      adminUrl: "{% if user.is_staff %}/admin/substations/trambienap/{% endif %}",
+      quyenThem: {{ quyen_them|yesno:"true,false" }},
+      quyenSua: {{ quyen_sua|yesno:"true,false" }},
+      chuKyBaoTri: {{ chu_ky_bao_tri }}
+    };
+  </script>
+  <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script type="module" src="{% static 'js/ban-do.js' %}"></script>
+</body>
+</html>

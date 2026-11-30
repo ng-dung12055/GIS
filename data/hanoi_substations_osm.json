@@ -1,0 +1,1351 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-30T11:07:28Z",
+    "timestamp_areas_base": "2026-11-30T08:09:13Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 6924044149,
+  "lat": 21.0624025,
+  "lon": 105.9113230,
+  "tags": {
+    "power": "substation"
+  }
+},
+{
+  "type": "node",
+  "id": 11307053655,
+  "lat": 21.0149663,
+  "lon": 105.9256258,
+  "tags": {
+    "name": "Trạm biến áp An Lạc 2",
+    "power": "substation",
+    "substation": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13546529581,
+  "lat": 21.0274143,
+  "lon": 105.9108328,
+  "tags": {
+    "power": "substation"
+  }
+},
+{
+  "type": "node",
+  "id": 13827995385,
+  "lat": 20.9919735,
+  "lon": 105.9280751,
+  "tags": {
+    "name": "Trạm biến áp Đa Tốn 6",
+    "power": "substation"
+  }
+},
+{
+  "type": "node",
+  "id": 14196253379,
+  "lat": 21.0552129,
+  "lon": 105.8905852,
+  "tags": {
+    "name": "Trạm biến áp Huyện Đội",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 251790836,
+  "center": {
+    "lat": 20.8774967,
+    "lon": 105.8540969
+  },
+  "tags": {
+    "location": "outdoor",
+    "name": "Trạm 500 kV Thường Tín",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "500000;220000;110000"
+  }
+},
+{
+  "type": "way",
+  "id": 251794098,
+  "center": {
+    "lat": 20.9819235,
+    "lon": 105.8660786
+  },
+  "tags": {
+    "name": "Trạm biến áp Mai Động",
+    "operator": "EVN",
+    "operator:official": "Vietnam Energy",
+    "operator:wikidata": "Q3558046",
+    "power": "substation",
+    "substation": "yes",
+    "voltage": "220000"
+  }
+},
+{
+  "type": "way",
+  "id": 251931758,
+  "center": {
+    "lat": 20.9594019,
+    "lon": 105.7564538
+  },
+  "tags": {
+    "name": "Trạm 220kV Hà Đông",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "220000;110000"
+  }
+},
+{
+  "type": "way",
+  "id": 549734849,
+  "center": {
+    "lat": 21.3014544,
+    "lon": 105.8617386
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "220000"
+  }
+},
+{
+  "type": "way",
+  "id": 550101879,
+  "center": {
+    "lat": 21.1159590,
+    "lon": 105.4482115
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 576213266,
+  "center": {
+    "lat": 21.0798657,
+    "lon": 105.7482263
+  },
+  "tags": {
+    "location": "outdoor",
+    "name": "Khu biến áp 220kV Chèm",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "220000;110000"
+  }
+},
+{
+  "type": "way",
+  "id": 583380202,
+  "center": {
+    "lat": 21.0393081,
+    "lon": 105.9098594
+  },
+  "tags": {
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 593793805,
+  "center": {
+    "lat": 20.8822353,
+    "lon": 105.8738591
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 599157888,
+  "center": {
+    "lat": 20.9570758,
+    "lon": 105.7542926
+  },
+  "tags": {
+    "branch": "EVN",
+    "name": "EVN training centre",
+    "operator": "EVN",
+    "operator:official": "Vietnam Energy",
+    "operator:wikidata": "Q3558046",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 642181126,
+  "center": {
+    "lat": 21.0664976,
+    "lon": 105.7120428
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 654603577,
+  "center": {
+    "lat": 21.1137605,
+    "lon": 105.7713062
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 700671938,
+  "center": {
+    "lat": 21.0448646,
+    "lon": 105.8419908
+  },
+  "tags": {
+    "name": "Trạm 11kV Yên Phụ",
+    "power": "substation",
+    "voltage": "11000"
+  }
+},
+{
+  "type": "way",
+  "id": 704134616,
+  "center": {
+    "lat": 21.0280958,
+    "lon": 105.8432277
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Trạm biến áp Cửa Nam",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 728295668,
+  "center": {
+    "lat": 21.0009655,
+    "lon": 105.7917109
+  },
+  "tags": {
+    "area": "yes",
+    "name": "Trạm biến áp 110kV E1.20 Thanh Xuân",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 738602789,
+  "center": {
+    "lat": 21.0643689,
+    "lon": 105.9109127
+  },
+  "tags": {
+    "building": "yes",
+    "power": "substation",
+    "roof:levels": "0"
+  }
+},
+{
+  "type": "way",
+  "id": 739493720,
+  "center": {
+    "lat": 21.0671115,
+    "lon": 105.9167506
+  },
+  "tags": {
+    "location": "outdoor",
+    "name": "Trạm biến áp 220KV Long Biên",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "220000;110000"
+  }
+},
+{
+  "type": "way",
+  "id": 967148880,
+  "center": {
+    "lat": 21.0156853,
+    "lon": 105.7723144
+  },
+  "tags": {
+    "location": "outdoor",
+    "name": "Trạm Biến áp 110kV Mỹ Đình E1.25",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 974596757,
+  "center": {
+    "lat": 20.9913658,
+    "lon": 105.8114260
+  },
+  "tags": {
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1036278527,
+  "center": {
+    "lat": 21.1745155,
+    "lon": 105.7726359
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "220000;110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1043837466,
+  "center": {
+    "lat": 21.1628180,
+    "lon": 105.8979260
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "500000;220000;110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1044168344,
+  "center": {
+    "lat": 21.1114428,
+    "lon": 105.7982275
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1044171428,
+  "center": {
+    "lat": 21.1409508,
+    "lon": 105.8419841
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1044172933,
+  "center": {
+    "lat": 21.1986566,
+    "lon": 105.7994441
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1044267694,
+  "center": {
+    "lat": 20.9844717,
+    "lon": 105.6452152
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "500000;220000;110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1044444736,
+  "center": {
+    "lat": 20.9919939,
+    "lon": 105.5457938
+  },
+  "tags": {
+    "location": "outdoor",
+    "name": "Trạm biến áp 110kV Thạch Thất (E1.54 - KCNC Hòa Lạc)",
+    "operator": "TCT Điện Lực TP Hà Nội - Công ty Lưới điện Cao thế TP Hà Nội",
+    "power": "substation",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1045530425,
+  "center": {
+    "lat": 21.0074107,
+    "lon": 105.6229113
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1046230172,
+  "center": {
+    "lat": 21.2141956,
+    "lon": 105.3960819
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1046230185,
+  "center": {
+    "lat": 21.1311700,
+    "lon": 105.4663782
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "220000;110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1050010338,
+  "center": {
+    "lat": 21.1937832,
+    "lon": 105.7379085
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1088736370,
+  "center": {
+    "lat": 21.0151555,
+    "lon": 105.8207167
+  },
+  "tags": {
+    "name": "Trạm biến áp 220 kV Thành Công",
+    "power": "substation",
+    "substation": "transformer",
+    "voltage": "220000"
+  }
+},
+{
+  "type": "way",
+  "id": 1103399829,
+  "center": {
+    "lat": 21.0067116,
+    "lon": 105.8605304
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission"
+  }
+},
+{
+  "type": "way",
+  "id": 1122826837,
+  "center": {
+    "lat": 21.0421115,
+    "lon": 105.7968010
+  },
+  "tags": {
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1123050056,
+  "center": {
+    "lat": 21.0440449,
+    "lon": 105.7949898
+  },
+  "tags": {
+    "name": "Trạm tăng áp",
+    "power": "substation",
+    "substation": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1124152136,
+  "center": {
+    "lat": 21.0297476,
+    "lon": 105.9456067
+  },
+  "tags": {
+    "building": "yes",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1148578339,
+  "center": {
+    "lat": 21.0416762,
+    "lon": 105.9120222
+  },
+  "tags": {
+    "name": "Trạm biến áp 110kV",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1151213245,
+  "center": {
+    "lat": 20.9602597,
+    "lon": 105.8264448
+  },
+  "tags": {
+    "name": "Trạm biến áp 110kV Linh Đàm",
+    "power": "substation",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1153855396,
+  "center": {
+    "lat": 20.9981778,
+    "lon": 105.5193523
+  },
+  "tags": {
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1164646456,
+  "center": {
+    "lat": 21.0413346,
+    "lon": 105.8288274
+  },
+  "tags": {
+    "building": "service",
+    "power": "substation",
+    "substation": "minor_distribution",
+    "utility": "power"
+  }
+},
+{
+  "type": "way",
+  "id": 1180466121,
+  "center": {
+    "lat": 21.0047714,
+    "lon": 105.9465761
+  },
+  "tags": {
+    "name": "Trạm biếp áp 110kV Trâu Quỳ",
+    "power": "substation",
+    "substation": "yes",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1184889525,
+  "center": {
+    "lat": 21.0612300,
+    "lon": 105.7707842
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1185759605,
+  "center": {
+    "lat": 21.0351177,
+    "lon": 105.9401414
+  },
+  "tags": {
+    "name": "Trạm biến áp Cổ Bi 2",
+    "power": "substation",
+    "substation": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1193170446,
+  "center": {
+    "lat": 21.1392663,
+    "lon": 105.4200177
+  },
+  "tags": {
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1193170447,
+  "center": {
+    "lat": 21.1393677,
+    "lon": 105.4198536
+  },
+  "tags": {
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1202470073,
+  "center": {
+    "lat": 21.0127977,
+    "lon": 105.8460279
+  },
+  "tags": {
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1203963758,
+  "center": {
+    "lat": 21.2087199,
+    "lon": 105.4137063
+  },
+  "tags": {
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1208479908,
+  "center": {
+    "lat": 21.0280419,
+    "lon": 105.8587921
+  },
+  "tags": {
+    "name": "Trạm biến áp 110kV Bờ Hồ",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1208987628,
+  "center": {
+    "lat": 20.9789552,
+    "lon": 105.8681671
+  },
+  "tags": {
+    "name": "Trạm biến áp",
+    "power": "substation",
+    "substation": "minor_distribution"
+  }
+},
+{
+  "type": "way",
+  "id": 1216036383,
+  "center": {
+    "lat": 21.0333327,
+    "lon": 105.8376219
+  },
+  "tags": {
+    "building": "yes",
+    "power": "substation",
+    "substation": "minor_distribution"
+  }
+},
+{
+  "type": "way",
+  "id": 1216878747,
+  "center": {
+    "lat": 21.0145051,
+    "lon": 105.8312550
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "2",
+    "power": "substation",
+    "substation": "minor_distribution"
+  }
+},
+{
+  "type": "way",
+  "id": 1217251795,
+  "center": {
+    "lat": 21.0159277,
+    "lon": 105.8316660
+  },
+  "tags": {
+    "building": "yes",
+    "power": "substation",
+    "substation": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1217817534,
+  "center": {
+    "lat": 21.0258601,
+    "lon": 105.8413624
+  },
+  "tags": {
+    "building": "yes",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1218995175,
+  "center": {
+    "lat": 21.0474190,
+    "lon": 105.9005098
+  },
+  "tags": {
+    "building": "yes",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1223384671,
+  "center": {
+    "lat": 21.0102829,
+    "lon": 105.8335194
+  },
+  "tags": {
+    "building": "yes",
+    "power": "substation",
+    "substation": "minor_distribution"
+  }
+},
+{
+  "type": "way",
+  "id": 1224542084,
+  "center": {
+    "lat": 21.0198257,
+    "lon": 105.9601770
+  },
+  "tags": {
+    "location": "outdoor",
+    "name": "Trạm biến áp 110kV",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1229594689,
+  "center": {
+    "lat": 20.9826648,
+    "lon": 105.7811376
+  },
+  "tags": {
+    "name": "Trạm biến áp 110 kV Mỗ Lao",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1230260391,
+  "center": {
+    "lat": 21.0226011,
+    "lon": 105.7253683
+  },
+  "tags": {
+    "name": "Trạm biến áp 110 kV Bắc An Khánh",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1236403195,
+  "center": {
+    "lat": 21.0061254,
+    "lon": 105.8471511
+  },
+  "tags": {
+    "building": "yes",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1249113068,
+  "center": {
+    "lat": 21.0114812,
+    "lon": 105.9290274
+  },
+  "tags": {
+    "building": "yes",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1253636540,
+  "center": {
+    "lat": 21.0164914,
+    "lon": 105.8504660
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Trạm biến áp Triệu Việt Vương 1",
+    "power": "substation",
+    "substation": "minor_distribution"
+  }
+},
+{
+  "type": "way",
+  "id": 1265851862,
+  "center": {
+    "lat": 20.9343932,
+    "lon": 105.6637391
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1265851863,
+  "center": {
+    "lat": 21.0856896,
+    "lon": 105.6108493
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1265851873,
+  "center": {
+    "lat": 21.0871272,
+    "lon": 105.7935454
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1265851874,
+  "center": {
+    "lat": 21.0853222,
+    "lon": 105.8120272
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1265851879,
+  "center": {
+    "lat": 21.0423437,
+    "lon": 105.7450476
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1265851932,
+  "center": {
+    "lat": 20.9267476,
+    "lon": 105.8584800
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1266260758,
+  "center": {
+    "lat": 20.7360701,
+    "lon": 105.9183700
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1266260774,
+  "center": {
+    "lat": 20.8029001,
+    "lon": 105.8830243
+  },
+  "tags": {
+    "location": "outdoor",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1301576137,
+  "center": {
+    "lat": 21.0389464,
+    "lon": 105.8309607
+  },
+  "tags": {
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1305506355,
+  "center": {
+    "lat": 21.0302427,
+    "lon": 105.8310221
+  },
+  "tags": {
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1305518601,
+  "center": {
+    "lat": 21.0317953,
+    "lon": 105.8343725
+  },
+  "tags": {
+    "building": "yes",
+    "name": "I",
+    "power": "substation",
+    "substation": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 1315272132,
+  "center": {
+    "lat": 21.0315311,
+    "lon": 105.8080388
+  },
+  "tags": {
+    "name": "Trạm 110 kV Công viên Thủ Lệ",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1328166644,
+  "center": {
+    "lat": 21.0756526,
+    "lon": 105.5705301
+  },
+  "tags": {
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1328166657,
+  "center": {
+    "lat": 20.8630196,
+    "lon": 105.7675970
+  },
+  "tags": {
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1328170278,
+  "center": {
+    "lat": 20.7310717,
+    "lon": 105.7750150
+  },
+  "tags": {
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1328170291,
+  "center": {
+    "lat": 20.8035723,
+    "lon": 105.7826651
+  },
+  "tags": {
+    "power": "substation",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1328543095,
+  "center": {
+    "lat": 21.2293053,
+    "lon": 105.8127424
+  },
+  "tags": {
+    "power": "substation",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1385800902,
+  "center": {
+    "lat": 20.9007483,
+    "lon": 105.5672935
+  },
+  "tags": {
+    "name": "Trạm biến áp 110kV Xuân Mai",
+    "power": "substation",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1385800908,
+  "center": {
+    "lat": 20.9368245,
+    "lon": 105.5657286
+  },
+  "tags": {
+    "name": "Trạm biến áp 220kV Xuân Mai",
+    "power": "substation",
+    "voltage": "220000"
+  }
+},
+{
+  "type": "way",
+  "id": 1389283759,
+  "center": {
+    "lat": 20.9428206,
+    "lon": 105.8399363
+  },
+  "tags": {
+    "frequency": "50",
+    "location": "outdoor",
+    "name": "Trạm biến áp 110kV Văn Điển",
+    "power": "substation",
+    "substation": "minor_distribution",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1425311638,
+  "center": {
+    "lat": 21.0582218,
+    "lon": 105.8751697
+  },
+  "tags": {
+    "name": "Trạm biến áp 110kV Ngọc Thụy E1.79",
+    "power": "substation",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1429023719,
+  "center": {
+    "lat": 20.9686310,
+    "lon": 105.8038575
+  },
+  "tags": {
+    "name": "Trạm biến áp 110kV Đại Kim",
+    "power": "substation",
+    "substation": "distribution",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1456515546,
+  "center": {
+    "lat": 21.0980194,
+    "lon": 105.8542415
+  },
+  "tags": {
+    "building": "industrial",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1458074450,
+  "center": {
+    "lat": 21.1052424,
+    "lon": 105.8486701
+  },
+  "tags": {
+    "power": "substation",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1458349078,
+  "center": {
+    "lat": 21.0956926,
+    "lon": 105.8563924
+  },
+  "tags": {
+    "building": "industrial",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1458349079,
+  "center": {
+    "lat": 21.0957119,
+    "lon": 105.8564673
+  },
+  "tags": {
+    "building": "industrial",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1458356454,
+  "center": {
+    "lat": 21.0914925,
+    "lon": 105.8544170
+  },
+  "tags": {
+    "building": "industrial",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1458358678,
+  "center": {
+    "lat": 21.0906416,
+    "lon": 105.8669015
+  },
+  "tags": {
+    "building": "industrial",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1469160010,
+  "center": {
+    "lat": 21.0980295,
+    "lon": 105.8604491
+  },
+  "tags": {
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1469783178,
+  "center": {
+    "lat": 21.0875572,
+    "lon": 105.8546668
+  },
+  "tags": {
+    "building": "yes",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1513549271,
+  "center": {
+    "lat": 20.9875353,
+    "lon": 105.9272928
+  },
+  "tags": {
+    "building": "yes",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1524880569,
+  "center": {
+    "lat": 20.9839766,
+    "lon": 105.8810038
+  },
+  "tags": {
+    "name": "Trạm biến áp Lĩnh Nam",
+    "operator": "EVN",
+    "operator:official": "Vietnam Energy",
+    "operator:wikidata": "Q3558046",
+    "power": "substation",
+    "voltage": "111000"
+  }
+},
+{
+  "type": "way",
+  "id": 1527540539,
+  "center": {
+    "lat": 20.9937894,
+    "lon": 105.8743357
+  },
+  "tags": {
+    "name": "Trạm biến áp Minh Khai",
+    "power": "substation",
+    "substation": "yes",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1529521505,
+  "center": {
+    "lat": 20.9994211,
+    "lon": 105.7916252
+  },
+  "tags": {
+    "addr:street": "Đường Hồ Mễ Trì",
+    "name": "Trạm biến áp 220kV E1.65 Thanh Xuân",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1534808154,
+  "center": {
+    "lat": 21.2438710,
+    "lon": 105.8828637
+  },
+  "tags": {
+    "power": "substation",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1557300830,
+  "center": {
+    "lat": 21.0898694,
+    "lon": 105.6847421
+  },
+  "tags": {
+    "power": "substation",
+    "voltage": "110000"
+  }
+},
+{
+  "type": "way",
+  "id": 1557584569,
+  "center": {
+    "lat": 21.0292956,
+    "lon": 105.9019242
+  },
+  "tags": {
+    "name": "Trạm biến áp 110kV Khu công nghiệp Sài Đồng B",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1567940276,
+  "center": {
+    "lat": 21.0681986,
+    "lon": 105.9034826
+  },
+  "tags": {
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 1569346717,
+  "center": {
+    "lat": 21.0188636,
+    "lon": 105.8602638
+  },
+  "tags": {
+    "power": "substation"
+  }
+}
+
+  ]
+}
