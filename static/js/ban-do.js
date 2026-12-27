@@ -28,7 +28,7 @@ const state = {
   locLoai: new Set(Object.keys(TEN_LOAI_TRAM)),
   locCongSuat: null, // [min, max] (kVA)
   chiQuaHan: false,
-  lop: { cum: false, nhiet: false, quaHan: true, duongDay: true, ranhGioi: false },
+  lop: { cum: false, nhiet: false, quaHan: true, duongDay: true, ranhGioi: false, vungDay: false },
   cheDo: "xem", // xem | gan-nhat | ban-kinh | khoanh-vung | them-tram
   trangThaiTruoc: null, // Map id -> trang_thai, để phát hiện thay đổi thời gian thực
   daCanKhung: false,
@@ -262,6 +262,7 @@ function apDungHienThiLop() {
   datHienThi("duong-day-ngam", duongDay);
   $("chu-giai-duong-day").hidden = !duongDay;
   PhanTich.datRanhGioi(app, state.lop.ranhGioi);
+  PhanTich.datVungDay(app, state.lop.vungDay);
 }
 
 // Hoạt hình vòng cảnh báo quá hạn (~30 khung hình/giây)
@@ -544,7 +545,7 @@ $("loc-cong-suat").addEventListener("change", (e) => {
 });
 $("loc-qua-han").addEventListener("change", (e) => { state.chiQuaHan = e.target.checked; capNhatNguon(); });
 
-const NUT_LOP = { "lop-cum": "cum", "lop-nhiet": "nhiet", "lop-qua-han": "quaHan", "lop-duong-day": "duongDay", "lop-ranh-gioi": "ranhGioi" };
+const NUT_LOP = { "lop-cum": "cum", "lop-nhiet": "nhiet", "lop-qua-han": "quaHan", "lop-duong-day": "duongDay", "lop-ranh-gioi": "ranhGioi", "lop-vung-day": "vungDay" };
 Object.entries(NUT_LOP).forEach(([id, khoa]) => {
   $(id).checked = state.lop[khoa];
   $(id).addEventListener("change", (e) => {
@@ -702,12 +703,12 @@ oTim.addEventListener("blur", () => setTimeout(() => { dsTim.hidden = true; }, 1
 // ---------------------------------------------------------------------------
 // Khởi động + áp dụng tham số URL (chia sẻ trạng thái bản đồ, chụp ảnh báo cáo)
 //   ?nen=osm|satellite  &tab=phan-tich|thong-ke  &chuyen_de=so_tram  &voronoi=trang_thai
-//   &cum=1 &nhiet=1 &ranh_gioi=1 &duong_day=0 &gan_nhat=lon,lat[,k] &ban_kinh=lon,lat,r
+//   &cum=1 &nhiet=1 &ranh_gioi=1 &vung_day=1 &duong_day=0 &gan_nhat=lon,lat[,k] &ban_kinh=lon,lat,r
 //   &tram=<mã trạm> &c=lon,lat &z=zoom
 // ---------------------------------------------------------------------------
 async function apDungThamSoUrl() {
   const bat = (k) => URL_PARAMS.get(k) === "1";
-  const lopUrl = { cum: "cum", nhiet: "nhiet", ranh_gioi: "ranhGioi", duong_day: "duongDay", qua_han: "quaHan" };
+  const lopUrl = { cum: "cum", nhiet: "nhiet", ranh_gioi: "ranhGioi", duong_day: "duongDay", qua_han: "quaHan", vung_day: "vungDay" };
   let doiLop = false;
   Object.entries(lopUrl).forEach(([k, khoa]) => {
     if (URL_PARAMS.has(k)) { state.lop[khoa] = bat(k); doiLop = true; }

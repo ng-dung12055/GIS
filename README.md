@@ -38,7 +38,7 @@ PostGIS mở ra máy host ở cổng **5433** (tránh trùng PostgreSQL cài s�
 - Rê chuột hiện tooltip; bấm vào trạm mở popup gồm thông số, phường/xã, lịch sử bảo trì, liên kết OSM.
 - Tìm kiếm không phân biệt dấu theo mã, tên trạm hoặc tên phường/xã.
 - Lọc theo trạng thái, loại trạm, công suất, trạm quá hạn bảo trì.
-- Các lớp có thể bật/tắt: gom cụm, bản đồ nhiệt (trọng số theo công suất), vòng cảnh báo quá hạn bảo trì (có hoạt hình), đường dây điện theo cấp điện áp, ranh giới phường/xã.
+- Các lớp có thể bật/tắt: gom cụm, bản đồ nhiệt (trọng số theo công suất), vòng cảnh báo quá hạn bảo trì (có hoạt hình), đường dây điện theo cấp điện áp, ranh giới phường/xã, vùng tập trung trạm (từ ảnh raster).
 - 3 loại bản đồ nền, không cần access token: OpenFreeMap (vector, nhãn tiếng Việt), OpenStreetMap, ảnh vệ tinh Esri.
 
 **Phân tích không gian** (tab *Phân tích*)
@@ -82,11 +82,12 @@ Trạng thái bản đồ có thể chia sẻ qua đường dẫn, ví dụ:
 | POST | `/api/phan-tich/trong-vung/` | Trạm trong đa giác `{"geometry": <GeoJSON Polygon>}` |
 | GET | `/api/phan-tich/theo-don-vi/` | Thống kê theo phường/xã (polygon) |
 | GET | `/api/phan-tich/voronoi/` | Vùng phục vụ Voronoi |
+| GET | `/api/phan-tich/vung-tap-trung/` | Sáu vùng tập trung trạm (kết quả xử lý ảnh raster), kèm số trạm hiện tại |
 
 ## Lệnh quản trị
 
 ```bash
-docker compose exec web python manage.py test                    # 37 kiểm thử tự động
+docker compose exec web python manage.py test                    # 39 kiểm thử tự động
 docker compose exec web python manage.py import_osm --reset      # nạp lại trạm từ OSM (seed cố định)
 docker compose exec web python manage.py seed_mock --seed 2026   # sinh lại thuộc tính mô phỏng
 docker compose exec web python manage.py import_boundaries       # nạp ranh giới hành chính

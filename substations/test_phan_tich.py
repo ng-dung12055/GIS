@@ -140,6 +140,24 @@ class TheoDonViVaVoronoiTest(JsonMixin, TestCase):
         self.get_json("/api/phan-tich/voronoi/", ma=409)
 
 
+class VungTapTrungTest(JsonMixin, TestCase):
+    URL = "/api/phan-tich/vung-tap-trung/"
+
+    def test_khop_bao_cao(self):
+        """Nạp 103 trạm thật: 6 vùng, 116,25 km², chứa 58 trạm như trong báo cáo."""
+        call_command("import_osm", stdout=io.StringIO())
+        p = [f["properties"] for f in self.get_json(self.URL)["features"]]
+        self.assertEqual([x["so_tram"] for x in p], [2, 8, 19, 25, 2, 2])
+        self.assertAlmostEqual(sum(x["dien_tich_km2"] for x in p), 116.25, places=2)
+
+    def test_dem_theo_du_lieu_hien_tai(self):
+        # Chưa có trạm nào -> 0; thêm một trạm quá tải vào vùng 4 -> đếm được ngay
+        self.assertEqual(sum(f["properties"]["so_tram"] for f in self.get_json(self.URL)["features"]), 0)
+        tao_tram("V-4", 105.8387, 21.0282, TrangThai.OVERLOAD, 500)
+        vung = {f["id"]: f["properties"] for f in self.get_json(self.URL)["features"]}
+        self.assertEqual((vung[4]["so_tram"], vung[4]["so_qua_tai"], vung[4]["tong_cong_suat"]), (1, 1, 500))
+
+
 class XuatDuLieuTest(TestCase):
     def setUp(self):
         tao_tram("X-1", 105.85, 21.03, TrangThai.NORMAL, 630, "Trạm Hoàn Kiếm")

@@ -11,6 +11,7 @@ import {
 import { api, congSuat, esc, huong, khoangCach, khungBao, soVN, thongBao } from "./tien-ich.js";
 
 const $ = (id) => document.getElementById(id);
+const MAU_VUNG_DAY = "#be185d";
 const fcRong = () => ({ type: "FeatureCollection", features: [] });
 
 const pt = {
@@ -20,6 +21,7 @@ const pt = {
   chuyenDe: "",           // chỉ tiêu bản đồ chuyên đề
   cheDoVoronoi: "",
   ranhGioi: false,
+  vungDay: null,           // vùng tập trung trạm (kết quả xử lý ảnh raster)
   lopPhu: fcRong(),       // vùng đệm / vùng khoanh / đường nối
   tramKetQua: fcRong(),   // trạm trong kết quả (vẽ vòng tô sáng)
   diemTruyVan: fcRong(),
@@ -73,6 +75,10 @@ export async function lamMoiDonVi(app) {
 /** Gọi khi dữ liệu trạm thay đổi: làm mới các lớp phân tích đang dùng số liệu trạm. */
 export async function khiDuLieuDoi(app) {
   if (pt.donVi) await lamMoiDonVi(app);
+  if (pt.vungDay) {
+    pt.vungDay = null;
+    if (app.state.lop.vungDay) await datVungDay(app, true);
+  }
   if (pt.voronoi) {
     pt.voronoi = null;
     if (pt.cheDoVoronoi) await apDungVoronoi(app);
@@ -132,6 +138,15 @@ export function themLopDuoi(app) {
       "text-size": 11, "text-max-width": 8,
     },
     paint: { "text-color": "#334155", "text-halo-color": "#ffffff", "text-halo-width": 1.5 },
+  });
+  map.addSource("vung-day", { type: "geojson", data: pt.vungDay || fcRong() });
+  map.addLayer({
+    id: "vung-day-to", type: "fill", source: "vung-day", layout: { visibility: "none" },
+    paint: { "fill-color": MAU_VUNG_DAY, "fill-opacity": 0.2 },
+  });
+  map.addLayer({
+    id: "vung-day-vien", type: "line", source: "vung-day", layout: { visibility: "none" },
+    paint: { "line-color": MAU_VUNG_DAY, "line-width": 2 },
   });
   if (pt.chuyenDe) apDungChuyenDe(app);
   if (pt.cheDoVoronoi) apDungVoronoi(app);
@@ -202,6 +217,18 @@ export function datRanhGioi(app, bat) {
   pt.ranhGioi = bat;
   if (bat) taiDonVi(app);
   capNhatHienThiRanhGioi(app);
+}
+
+/** Bật/tắt lớp vùng tập trung trạm; tải dữ liệu ở lần bật đầu tiên. */
+export async function datVungDay(app, bat) {
+  ["vung-day-to", "vung-day-vien"].forEach((id) => datHienThi(app.map, id, bat));
+  if (!bat || pt.vungDay) return;
+  try {
+    pt.vungDay = await api(`${app.CFG.api}phan-tich/vung-tap-trung/`);
+    app.map.getSource("vung-day")?.setData(pt.vungDay);
+  } catch (err) {
+    thongBao(`Không tải được vùng tập trung trạm: ${esc(err.message)}`, "loi");
+  }
 }
 
 function capNhatHienThiRanhGioi(app) {
@@ -472,13 +499,21 @@ export async function xuLyClick(app, e) {
 function moPopupVung(app, e) {
   const { map } = app;
   if (app.coTramTaiDiem(e.point)) return;
-  const lop = ["voronoi-to", "don-vi-to"].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, "visibility") === "visible");
+  if (["duong-day", "duong-day-ngam"].some((id) => map.getLayer(id) && map.queryRenderedFeatures(e.point, { layers: [id] }).length)) return;
+  const lop = ["vung-day-to", "voronoi-to", "don-vi-to"].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, "visibility") === "visible");
   if (!lop.length) return;
   const f = map.queryRenderedFeatures(e.point, { layers: lop })[0];
   if (!f) return;
   const p = f.properties;
   let html;
-  if (f.layer.id === "voronoi-to") {
+  if (f.layer.id === "vung-day-to") {
+    html = `<div class="popup"><h3>Vùng tập trung trạm số ${esc(p.ma_vung)}</h3>
+      <table><tr><th>Diện tích</th><td>${soVN(p.dien_tich_km2, 2)} km²</td></tr>
+      <tr><th>Số trạm</th><td>${soVN(p.so_tram)}</td></tr>
+      <tr><th>Đang quá tải</th><td>${soVN(p.so_qua_tai)}</td></tr>
+      <tr><th>Tổng công suất</th><td>${congSuat(p.tong_cong_suat)}</td></tr></table>
+      <p class="muted small">Ranh giới tính từ ảnh mật độ trạm (ô 100 m, Gaussian, Otsu). Đây là nơi dày trạm theo dữ liệu OSM, không phải vùng phụ tải.</p></div>`;
+  } else if (f.layer.id === "voronoi-to") {
     html = `<div class="popup"><h3>Vùng phục vụ: ${esc(p.ten_tram)}</h3><div class="ma">${esc(p.ma_tram)}</div>
       <table><tr><th>Trạng thái trạm</th><td>${esc(p.trang_thai_hien_thi)}</td></tr>
       <tr><th>Diện tích vùng</th><td>${soVN(p.dien_tich_km2, 2)} km²</td></tr>

@@ -6,6 +6,10 @@ Quy ước hệ quy chiếu:
   (tính trên ellipsoid WGS-84, đơn vị mét), tránh sai số khi đo bằng "độ".
 - Bảng trạm có chỉ mục GiST trên cả `toa_do` (geometry) và `toa_do::geography`.
 """
+import json
+from pathlib import Path
+
+from django.conf import settings
 from django.db import connection
 
 from .models import DonViHanhChinh, DuongDay, TramBienAp
@@ -195,3 +199,29 @@ def chieu_dai_duong_day() -> list[dict]:
     for r in dong:
         r["chieu_dai_km"] = round(r["chieu_dai_km"] or 0, 2)
     return dong
+
+
+# ---------------------------------------------------------------------------
+# 7. Vùng tập trung trạm (kết quả xử lý ảnh raster)
+# ---------------------------------------------------------------------------
+# Ranh giới vùng được tính sẵn bởi docs/bao_cao_nhom/xu_ly_anh_raster.py:
+# lưới đếm 100 m -> Gaussian -> Otsu -> hình thái học -> vector hóa.
+# Số trạm, số trạm quá tải và công suất được đếm trực tiếp trong PostGIS.
+FILE_VUNG_TAP_TRUNG = Path(settings.BASE_DIR) / "data" / "vung_tap_trung.geojson"
+
+SQL_VUNG_TAP_TRUNG = """
+SELECT COUNT(*)                                          AS so_tram,
+       COUNT(*) FILTER (WHERE t.trang_thai = 'OVERLOAD') AS so_qua_tai,
+       COALESCE(SUM(t.cong_suat), 0)                     AS tong_cong_suat
+FROM {T} t
+WHERE ST_Within(t.toa_do, ST_SetSRID(ST_GeomFromGeoJSON(%s), 4326))
+"""
+
+
+def vung_tap_trung() -> dict:
+    fc = json.loads(FILE_VUNG_TAP_TRUNG.read_text(encoding="utf-8"))
+    for f in fc["features"]:
+        f["id"] = f["properties"]["ma_vung"]
+        so_lieu = _truy_van(SQL_VUNG_TAP_TRUNG.format(T=T), [json.dumps(f["geometry"])])[0]
+        f["properties"].update(so_lieu)
+    return fc

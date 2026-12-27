@@ -175,6 +175,9 @@ button, input, select { font: inherit; color: inherit; }
 .basemaps { display: grid; gap: 6px; }
 .basemaps label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 
+/* Mẫu ký hiệu lớp vùng tập trung trạm */
+.zone-sample { width: 16px; height: 12px; border-radius: 3px; display: inline-block; background: rgba(190, 24, 93, .2); border: 2px solid #be185d; flex-shrink: 0; }
+
 /* ---------- Công cụ phân tích ---------- */
 .tools { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; }
 .tool {

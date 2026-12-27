@@ -255,3 +255,14 @@ class VoronoiAPIView(PhanTichAPIView):
                 },
             })
         return Response({"type": "FeatureCollection", "features": features})
+
+
+class VungTapTrungAPIView(PhanTichAPIView):
+    """GET /api/phan-tich/vung-tap-trung/ -> vùng dày trạm, kết quả xử lý ảnh raster."""
+
+    def get(self, request):
+        try:
+            return Response(spatial.vung_tap_trung())
+        except FileNotFoundError:
+            return Response({"detail": "Chưa có tệp data/vung_tap_trung.geojson."},
+                            status=status.HTTP_409_CONFLICT)

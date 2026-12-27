@@ -13,4 +13,5 @@ urlpatterns = router.urls + [
     path("phan-tich/trong-vung/", views.TrongVungAPIView.as_view(), name="phan-tich-trong-vung"),
     path("phan-tich/theo-don-vi/", views.TheoDonViAPIView.as_view(), name="phan-tich-theo-don-vi"),
     path("phan-tich/voronoi/", views.VoronoiAPIView.as_view(), name="phan-tich-voronoi"),
+    path("phan-tich/vung-tap-trung/", views.VungTapTrungAPIView.as_view(), name="phan-tich-vung-tap-trung"),
 ]
